@@ -640,6 +640,10 @@
               <text fill="url(#gold)" filter="url(#sh)" font-family="Cairo, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="900" id="logo-title" letter-spacing=".5" x="145" y="100"> GoDoRATY Project </text>
               <text fill="url(#gold)" fill-opacity=".8" font-family="Cairo, 'Segoe UI', Arial, sans-serif" font-size="8.5" font-weight="700" id="logo-tagline" letter-spacing="3" x="148" y="130"> GO · DO · REALIZE · and · TAKE · YOUR · PRIZE </text>
               <text fill="url(#gold)" fill-opacity=".65" font-family="Cairo, 'Segoe UI', Arial, sans-serif" font-size="8.5" font-weight="600" id="logo-signature" letter-spacing="1.2" text-anchor="end" x="528" y="186"> DESIGNED BY · Hamdi BSG </text>
+              <g id="logo-version" transform="translate(388, 22)">
+                <rect fill="#3d050b" fill-opacity=".45" height="36" rx="18" stroke="url(#gold)" stroke-width="1.5" width="144"></rect>
+                <text fill="#fcf3c9" font-family="Cairo, 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" id="logo-version-text" text-anchor="middle" x="72" y="25">Version v2</text>
+              </g>
             </svg>
           </h1>
           <div class="language-selector">
@@ -3901,12 +3905,14 @@
         set("logo-title", { x: rtl ? 415 : 145, y: L.tY, "font-size": L.tSize, "letter-spacing": L.tSp, "text-anchor": rtl ? "end" : "start" }, L.title);
         set("logo-tagline", { x: rtl ? 412 : 148, y: L.gY, "font-size": L.gSize, "letter-spacing": L.gSp, "text-anchor": rtl ? "end" : "start" }, L.tagline);
         set("logo-signature", { x: rtl ? 32 : 528, "font-size": L.sSize, "letter-spacing": L.sSp, "text-anchor": rtl ? "start" : "end" }, L.signature);
+        set("logo-version", { transform: `translate(${rtl ? 28 : 388}, 22)` });
+        set("logo-version-text", {}, rtl ? "الإصدار v2" : "Version v2");
         document
           .querySelector(".logo-svg")
           ?.setAttribute(
             "aria-label",
             L.title +
-              ". " +
+              (rtl ? " الإصدار v2. " : " Version v2. ") +
               { ar: "شعار: شخص كفيف يمسك قلماً ويصمم ملصقاً", en: "Logo: a blind person holding a pen and designing a poster", fr: "Logo : une personne aveugle tenant un stylo et concevant une affiche" }[
                 lang
               ],
